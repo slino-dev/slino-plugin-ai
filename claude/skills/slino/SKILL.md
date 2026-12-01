@@ -29,6 +29,19 @@ use them well.
 3. Find the right parent. Tasks belong under their project, lessons under
    their course. Only places people navigate to belong at the top level.
 
+## A new workspace
+
+- With no workspace at all, ask the user to open Slino in a browser, which
+  sets one up, then try again; you can't create workspaces.
+- When the user wants to start but the workspace has no Pages yet, or they ask
+  what Slino can do, offer to set up one thing they will keep there, from
+  what you know of them: a reading list, a side project's tasks, a job search,
+  meeting notes, or a team wiki. Once they pick, build it in one go: a Type
+  with a few fields, a views Page named for it, a View that suits it (a board
+  by status, a calendar by date), and two or three example Pages they can
+  edit. Then link the Page and say they can open it in Slino or ask you for
+  changes.
+
 ## Fast, precise calls
 
 Each call is a network round trip, so use as few as the task needs.
