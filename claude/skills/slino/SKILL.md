@@ -194,6 +194,12 @@ your sandbox blocks the domain in `uploadUrl`: give the user the
 
 To show the user a file, use its `signedUrl` in your reply, never in a Page.
 
+### Covers
+
+When the user asks for a cover, set the Page's `cover` to an uploaded image's
+file ID or to a built-in color or gradient by name, such as `blue` or `ocean`;
+`null` removes it. Don't add covers on your own.
+
 ## Comments
 
 People and agents discuss a Page in comment threads, apart from its content.
@@ -229,6 +235,8 @@ People and agents discuss a Page in comment threads, apart from its content.
   several places.
 - `INVALID_COMMENT_QUOTE`: read the body again and quote text copied exactly
   from one paragraph or list item, longer if it appears more than once.
+- `INVALID_COVER`: use a built-in cover name, or upload the image and use its
+  file ID; other files can't be covers.
 - `PAGINATION_RESTART_REQUIRED`: query again without the cursor.
 - `PLAN_LIMIT_REACHED`: the workspace's plan has no room for this. Don't
   retry, and don't trash Pages or files to make room unless the user asks.
