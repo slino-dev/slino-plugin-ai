@@ -194,6 +194,26 @@ your sandbox blocks the domain in `uploadUrl`: give the user the
 
 To show the user a file, use its `signedUrl` in your reply, never in a Page.
 
+## Comments
+
+People and agents discuss a Page in comment threads, apart from its content.
+`read_pages` reports each Page's `openThreadCount`.
+
+- Before working on a Page with open threads, read them with
+  `list_comments`; they often hold the request or its answer. With
+  `mentioningMe` and `since`, the same call finds what people asked of you.
+- Put questions, review notes, and reports of finished work in a comment
+  with `create_comments`, not in the body. Quote the exact sentence it is
+  about as people read it, without Markdown markup, unique in the current
+  body, or omit the quote for the whole Page.
+  Mention a member as `[@Name](/members/USER_ID)`, with IDs from
+  `list_workspaces`.
+- When you finish what a thread asked, reply in it, then resolve it with
+  `patch_comments`. Leave other people's threads open unless asked.
+- `quoteFound: false` means the quoted text has since changed or gone.
+- `omittedComments` counts comments left out of a long thread so the result
+  fits; it keeps the first comment and as many of the latest as fit.
+
 ## When a call fails
 
 - `VERSION_CONFLICT`: someone else changed the Page. Read it again, reapply
@@ -207,6 +227,8 @@ To show the user a file, use its `signedUrl` in your reply, never in a Page.
 - `INVALID_BODY_EDIT` or `INVALID_CODE_EDIT`: read the current body or code
   again and copy each `oldText` exactly, with more around it if it matched
   several places.
+- `INVALID_COMMENT_QUOTE`: read the body again and quote text copied exactly
+  from one paragraph or list item, longer if it appears more than once.
 - `PAGINATION_RESTART_REQUIRED`: query again without the cursor.
 - `UPLOAD_LINK_USED` from an upload link: the file already arrived; use its
   ID. `UPLOAD_LINK_INVALID`: the link expired; ask for a new one.
