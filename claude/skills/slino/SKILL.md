@@ -230,6 +230,10 @@ People and agents discuss a Page in comment threads, apart from its content.
 - `INVALID_COMMENT_QUOTE`: read the body again and quote text copied exactly
   from one paragraph or list item, longer if it appears more than once.
 - `PAGINATION_RESTART_REQUIRED`: query again without the cursor.
+- `PLAN_LIMIT_REACHED`: the workspace's plan has no room for this. Don't
+  retry, and don't trash Pages or files to make room unless the user asks.
+  Tell the user the limit and share the plans link from the message; only
+  the workspace owner can change the plan, in Slino.
 - `UPLOAD_LINK_USED` from an upload link: the file already arrived; use its
   ID. `UPLOAD_LINK_INVALID`: the link expired; ask for a new one.
 
