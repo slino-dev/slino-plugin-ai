@@ -223,6 +223,17 @@ People and agents discuss a Page in comment threads, apart from its content.
 - `omittedComments` counts comments left out of a long thread so the result
   fits; it keeps the first comment and as many of the latest as fit.
 
+## Notifying people
+
+A comment that mentions a member notifies them, and a reply notifies everyone
+else in the thread, in their Slino inbox and by email if they leave it unread
+for a few minutes. Your comments never notify the person you act for.
+
+- When someone must review, decide, or answer something and no comment
+  reaches them, send a short note about the Page with `notify_members`. It may
+  go to the person you act for, for example when long work they asked for is
+  done. Notify only people who need to act; don't repeat a mention.
+
 ## When a call fails
 
 - `VERSION_CONFLICT`: someone else changed the Page. Read it again, reapply
@@ -240,6 +251,8 @@ People and agents discuss a Page in comment threads, apart from its content.
   from one paragraph or list item, longer if it appears more than once.
 - `INVALID_COVER`: use a built-in cover name, or upload the image and use its
   file ID; other files can't be covers.
+- `MEMBER_NOT_ACCESSIBLE`: notify only members, by the user IDs
+  `list_workspaces` returns; `index` names the first one that isn't.
 - `PAGINATION_RESTART_REQUIRED`: query again without the cursor.
 - `PLAN_LIMIT_REACHED`: the workspace's plan has no room for this. Don't
   retry, and don't trash Pages or files to make room unless the user asks.
