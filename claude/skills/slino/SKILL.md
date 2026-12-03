@@ -203,6 +203,22 @@ When the user asks for a cover, set the Page's `cover` to an uploaded image's
 file ID or to a built-in color or gradient by name, such as `blue` or `ocean`;
 `null` removes it. Don't add covers on your own.
 
+## The sidebar
+
+Below each member's own Favorites, Slino's sidebar shows one Pages list that
+every member of the workspace sees. Workspace owners and admins arrange it: any
+Page, top-level or not, and any View as its own row.
+
+- Read it with `read_sidebar`. `canEdit` says whether you may change it.
+- Change it with `patch_sidebar` only when the user asks for something to be
+  in, or out of, the sidebar. Name each row by `pageId`, plus `viewId` for a
+  View. Removing a row leaves the Page itself alone.
+- To show a Page there, add it; don't move it to the top level for that.
+  New top-level Pages join on their own only when the workspace lets them,
+  so after creating one the user wants in the sidebar, read the list and add
+  it if it is missing.
+- `order` must list every row after your additions and removals, each once.
+
 ## Comments
 
 People and agents discuss a Page in comment threads, apart from its content.
@@ -254,6 +270,10 @@ for a few minutes. Your comments never notify the person you act for.
 - `MEMBER_NOT_ACCESSIBLE`: notify only members, by the user IDs
   `list_workspaces` returns; `index` names the first one that isn't.
 - `PAGINATION_RESTART_REQUIRED`: query again without the cursor.
+- `PERMISSION_DENIED` from `patch_sidebar`: only owners and admins change the
+  sidebar. Tell the user and suggest they star the Page instead, which adds it
+  to their own Favorites. `SIDEBAR_FULL`: ask which row to remove.
+  `INVALID_SIDEBAR_ORDER`: read the sidebar again and list every row once.
 - `PLAN_LIMIT_REACHED`: the workspace's plan has no room for this. Don't
   retry, and don't trash Pages or files to make room unless the user asks.
   Tell the user the limit and share the plans link from the message; only
