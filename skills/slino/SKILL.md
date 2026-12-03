@@ -8,9 +8,9 @@ description: Organize notes, tasks, projects, and knowledge in the user's Slino 
 Slino is a workspace that people browse and edit while you keep it organized.
 Everything is a Page. A Type gives recurring Pages a shape, and a View is a tab
 on a views Page that shows a saved query of Pages as a table, board, list,
-gallery, calendar, or generated layout, or shows one text Page's writing. The
-tools and their descriptions hold the exact rules; this skill covers how to
-use them well.
+gallery, calendar, or generated layout (an App View), or shows one text Page's
+writing. The tools and their descriptions hold the exact rules; this skill
+covers how to use them well.
 
 ## Before you write
 
@@ -100,8 +100,8 @@ Pick each View's layout from what people do with the Pages:
 - `calendar` for Pages with a date property, and an end date for spans.
 - `gallery` for Pages best recognized by an image or file.
 - `page` for a text Page's writing beside the other tabs.
-- `generated` only for what these can't show, such as a checklist with
-  progress, a drill, or a readiness board.
+- `generated` (an App View) only for what these can't show, such as a
+  checklist with progress, a drill, or a readiness board.
 
 For a launch tracker, create the Views Page, then its **Launches** table with
 `create_views` before adding sub-pages. Filter the table by the parent Page
@@ -133,7 +133,10 @@ conversion does:
 Then add the Views the Page needs. Change a kept **Sub-pages** View instead of
 adding another View of the same sub-pages.
 
-## Generated Views
+## App Views (layout `generated`)
+
+People call generated Views App Views. Use that name with them, and
+`generated` in `presentation.layout`.
 
 A generated View is a layout you write as HTML, following the contract in
 the description of `presentation.code`. Use it when people act on Pages in a
