@@ -12,16 +12,20 @@ The plugin contains:
 
 ## Install
 
-Find **Slino** in your app's plugin or connector directory and select Add or
-Connect. Until it's listed there, add `https://slino.app/mcp` as a custom MCP
-server: [slino.app/connect](https://slino.app/connect) has the steps for
-ChatGPT, Claude, Grok, Codex, and other apps.
+- **ChatGPT and Codex:** install
+  [Slino from the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b06a76318cc8191b0e35269d4e4300e)
+  they share, then sign in to Slino and approve access.
+- **Claude, Cursor, Grok, and other apps:** the Claude and Cursor listings are
+  in review, so add `https://slino.app/mcp` as a custom MCP server for now.
+  [slino.app/connect](https://slino.app/connect) has the steps for each app.
 
 You need a free Slino account. You can revoke a connection at any time from
 **Connections** in Slino's workspace menu.
 
 ## What it can do
 
+- Set up trackers as Pages with boards, tables, and calendars, and build App
+  Views: small apps on your Pages that you open in Slino.
 - Search and read Pages and the files they reference.
 - Create and update Pages, Types, and saved Views.
 - See who changed a Page and restore an earlier version from its history.
@@ -51,7 +55,7 @@ See [slino.app/support](https://slino.app/support) or email
 | `claude/` | Claude, submitted as this folder |
 | `skills/slino/SKILL.md` | All of them |
 | `assets/` | Logos and icons |
+| `scripts/`, `.github/workflows/` | CI checks; `scripts/build-openai-zip.sh` builds the OpenAI submission ZIP from the last commit |
 
 Claude's directory accepts only the plugin's own files, so `claude/` holds
 copies of the license, the skill, and the logo; CI checks that they match.
-| `scripts/`, `.github/workflows/` | CI checks; `scripts/build-openai-zip.sh` builds the OpenAI submission ZIP from the last commit |

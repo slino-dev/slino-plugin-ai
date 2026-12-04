@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "slino",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read, create, and organize Pages, Types, and Views in your Slino workspace.",
   "author": {
     "name": "Slino",
@@ -23,16 +23,16 @@
     "com.openai": {
       "interface": {
         "displayName": "Slino",
-        "shortDescription": "Your shared AI workspace",
-        "longDescription": "Slino is a workspace for notes, tasks, projects, and knowledge that you and your AI keep together. Ask to save a conversation as a Page, turn a plan into tasks, set up a tracker with a board and a table, or find and update what you wrote before. Changes appear in the Slino app, where you browse and edit the same Pages, with full version history and a reversible trash.\n\nSlino reads and changes only the workspaces your connected account belongs to, with that account's permissions. It never deletes permanently: trashed Pages can be restored. A free Slino account is required.",
+        "shortDescription": "Your trackers, built by any AI",
+        "longDescription": "Ask for a tracker. Get one you'll actually use. Tell ChatGPT what you keep track of, such as tasks, books, job applications, or a launch, and Slino sets it up as Pages with a board, a table, or a calendar. Ask for an App View and ChatGPT writes a small app on those Pages, such as a flashcard drill or a standup board, that you open in Slino; what you change there saves to your Pages. ChatGPT can also save a conversation as a Page, turn a plan into tasks, and find and update what you wrote before.\n\nYou edit the same Pages yourself in the Slino app, and any other AI you connect works on them too. Page changes show who made them and can be restored from Page history, and trashed Pages can be recovered.\n\nSlino reads and changes only the workspaces your connected account belongs to, with that account's permissions. It never deletes permanently. A free Slino account is required.",
         "developerName": "Slino",
         "category": "Productivity",
         "capabilities": [
-          "Search Pages",
-          "Read Pages",
+          "Build trackers with boards, tables, and calendars",
+          "Build App Views on your Pages",
+          "Search and read Pages",
           "Create and update Pages",
           "Review and restore Page history",
-          "Organize with Types and Views",
           "Upload and read files"
         ],
         "websiteURL": "https://slino.app",
@@ -41,8 +41,8 @@
         "termsOfServiceURL": "https://slino.app/terms",
         "defaultPrompt": [
           "Save the key points of this chat to Slino.",
-          "Set up a task tracker in Slino for my project.",
-          "What did I note in Slino about this topic?"
+          "Set up a reading tracker in Slino with a board by status.",
+          "Build a flashcard App View in Slino for these Spanish words: casa, perro, libro, gato."
         ],
         "brandColor": "#0A0A0A",
         "brandColorDark": "#E5E5E5",
@@ -105,7 +105,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial release for ChatGPT and Codex. Search, save, and update Slino Pages, build trackers with live Views, and keep project notes in an Overview tab."
+        "release_notes": "Build App Views, small apps ChatGPT writes on your Pages that you open in Slino. Comment on Pages and mention teammates, assign people with member properties, add cover images, and arrange the sidebar's shared Pages. Clearer guidance for building trackers and large layouts."
       }
     }
   }
