@@ -77,6 +77,12 @@ Each call is a network round trip, so use as few as the task needs.
 - Use a relation property when the link should show as a backlink, such as a
   task's project. Use a body link `[title](/pages/PAGE_ID)` for a mention in
   text.
+- Use a member property for people, such as an Assignee or Reviewer: send
+  `{type: "member", value: USER_ID}`, or a member list, with user IDs from
+  `list_workspaces`. Only current members can be set; people who left keep
+  the values they already had, and `show_pages` marks them `deactivated`. Setting someone notifies them, unless it's
+  the person you act for. In View filters, the value `"me"` stands for
+  whoever is viewing, so "Assignee is me" shows each person their own Pages.
 
 ## Text Pages and Views Pages
 
@@ -96,7 +102,8 @@ A Page holds writing or Views, never both.
 Pick each View's layout from what people do with the Pages:
 
 - `table` to compare properties; `list` to scan titles.
-- `board` to move Pages through a Select property such as Status.
+- `board` to move Pages through a Select property such as Status, or between
+  people by a member property such as Assignee.
 - `calendar` for Pages with a date property, and an end date for spans.
 - `gallery` for Pages best recognized by an image or file.
 - `page` for a text Page's writing beside the other tabs.
@@ -241,9 +248,10 @@ People and agents discuss a Page in comment threads, apart from its content.
 
 ## Notifying people
 
-A comment that mentions a member notifies them, and a reply notifies everyone
-else in the thread, in their Slino inbox and by email if they leave it unread
-for a few minutes. Your comments never notify the person you act for.
+A comment that mentions a member notifies them, a reply notifies everyone
+else in the thread, and setting a member property notifies the person newly
+set, in their Slino inbox and by email if they leave it unread for a few
+minutes. Your comments and edits never notify the person you act for.
 
 - When someone must review, decide, or answer something and no comment
   reaches them, send a short note about the Page with `notify_members`. It may
@@ -255,7 +263,8 @@ for a few minutes. Your comments never notify the person you act for.
 - `VERSION_CONFLICT`: someone else changed the Page. Read it again, reapply
   your change to the new version, and tell the user if the edits overlapped.
 - `INVALID_PROPERTIES`: check the Type's property keys, kinds, and option IDs,
-  calling `list_types` if you don't have its current definition.
+  calling `list_types` if you don't have its current definition. Member
+  values must be user IDs of current members from `list_workspaces`.
 - `TYPE_VERSION_CONFLICT`: list the Type again and resend its complete
   `propertyDefinitions`.
 - `TYPE_NAME_TAKEN`: that Type already exists; use it.
