@@ -23,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Slino",
-        "shortDescription": "Your trackers, built by any AI",
-        "longDescription": "Ask for a tracker. Get one you'll actually use. Tell ChatGPT what you keep track of, such as tasks, books, job applications, or a launch, and Slino sets it up as Pages with a board, a table, or a calendar. Ask for an App View and ChatGPT writes a small app on those Pages, such as a flashcard drill or a standup board, that you open in Slino; what you change there saves to your Pages. ChatGPT can also save a conversation as a Page, turn a plan into tasks, and find and update what you wrote before.\n\nYou edit the same Pages yourself in the Slino app, and any other AI you connect works on them too. Page changes show who made them and can be restored from Page history, and trashed Pages can be recovered.\n\nSlino reads and changes only the workspaces your connected account belongs to, with that account's permissions. It never deletes permanently. A free Slino account is required.",
+        "shortDescription": "Workspace for people and AI",
+        "longDescription": "Slino is the workspace for people and AI agents. Write and track anything in pages, boards, and small apps, and ChatGPT can build and edit them with you.\n\nAsk ChatGPT to save a conversation as a Page, turn a plan into tasks, or set up a tracker with a board, a table, or a calendar. Ask for an App View and it writes a small app on your Pages, such as a flashcard drill or a standup board, that you open in Slino. ChatGPT can also find and update what you wrote before.\n\nYou edit the same Pages yourself in the Slino app, and other AI apps and agents you connect work on them too. Page changes show who made them and can be restored from Page history, and trashed Pages can be recovered.\n\nSlino reads and changes only the workspaces your connected account belongs to, with that account's permissions. It never deletes permanently. A free Slino account is required.",
         "developerName": "Slino",
         "category": "Productivity",
         "capabilities": [
