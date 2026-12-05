@@ -131,8 +131,8 @@ conversion does:
    `kind: "views"`, and `body: ""`. If you get a version conflict, check the
    original Page for new writing and copy it into the notes before retrying.
 3. Call `list_views`. Slino adds a **Sub-pages** View to a converted Page with
-   sub-pages. If the notes are its only sub-page, delete that View with
-   `delete_views`.
+   sub-pages. If the notes are its only sub-page, move that View to trash
+   with `trash_views`.
 4. Add a **Notes** tab with a `page` layout showing the notes. If other tabs
    remain, make Notes the first tab by patching every tab's position in one
    `patch_views` call.
@@ -302,11 +302,14 @@ Fix the cause and retry once; if it still fails, tell the user what failed.
   quick succession share a revision, so an edit you just made may have no
   earlier revision of its own to restore.
 - `trash_pages` is reversible and takes sub-pages with it; restore with
-  `patch_pages`. Only a person can delete permanently, in Slino. When asked to
-  delete permanently, say so, and don't trash Pages instead unless the user
+  `patch_pages`. `trash_views` is reversible too: a trashed View keeps its
+  filters and layout code, `list_views` with `deletionFilter: "trashed"`
+  finds it, and `patch_views` with `restore: true` puts it back in its tab.
+  Only a person can delete permanently, in Slino. When asked to delete
+  permanently, say so, and don't trash Pages or Views instead unless the user
   asks.
-- Confirm with the user before trashing Pages, or restoring a revision, they
-  did not explicitly name.
+- Confirm with the user before trashing Pages or Views, or restoring a
+  revision, they did not explicitly name.
 
 ## Finishing
 
