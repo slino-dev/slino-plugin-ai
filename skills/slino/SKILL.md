@@ -311,11 +311,17 @@ Fix the cause and retry once; if it still fails, tell the user what failed.
   `patch_pages`. `trash_views` is reversible too: a trashed View keeps its
   filters and layout code, `list_views` with `deletionFilter: "trashed"`
   finds it, and `patch_views` with `restore: true` puts it back in its tab.
+  `trash_types` moves a Type no active Page uses to trash, such as one you
+  made by mistake; trashed Pages keep it, `list_types` with
+  `deletionFilter: "trashed"` finds it, and `patch_types` with
+  `restore: true` brings it back. A trashed Type keeps its names, so
+  `TYPE_NAME_TAKEN` with `trashedTypeId` means restore that Type instead of
+  making another, and `TYPE_DELETED` means a Type you need is in the trash.
   Only a person can delete permanently, in Slino. When asked to delete
-  permanently, say so, and don't trash Pages or Views instead unless the user
-  asks.
-- Confirm with the user before trashing Pages or Views, or restoring a
-  revision, they did not explicitly name.
+  permanently, say so, and don't trash Pages, Views, or Types instead unless
+  the user asks.
+- Confirm with the user before trashing Pages, Views, or Types, or restoring
+  a revision, they did not explicitly name.
 
 ## Finishing
 
