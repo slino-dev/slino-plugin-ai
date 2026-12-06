@@ -150,6 +150,12 @@ the description of `presentation.code`. Use it when people act on Pages in a
 way built-in layouts can't show, such as ticking off a checklist with
 progress, running a drill, or reading a readiness board.
 
+- Build from the contract's kit: its elements, such as `<slino-check>` and
+  `<slino-select>`, show and save one property each and handle pending,
+  failed, and shared states, and its classes lay out sections, lists, cards,
+  and boards. Write your own controls and CSS only for what the kit lacks;
+  layouts then stay short, consistent with Slino, and correct when a save is
+  refused.
 - A layout saves only Page properties, so keep everything worth keeping
   there. Add the properties to the Type first, such as a Done checkbox or a
   Last reviewed date.
