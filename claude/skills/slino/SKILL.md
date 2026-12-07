@@ -68,6 +68,8 @@ Each call is a network round trip, so use as few as the task needs.
   succeed or fail together.
 - Edit part of a long body with `bodyEdits` instead of resending all of it.
   Never drop text the user did not ask you to remove.
+- Bodies are standard Markdown. Underline, which Markdown lacks, is
+  `<u>text</u>`; use it only when asked, and keep it when editing around it.
 - Use a Type when the user will have several Pages of the same kind, such as
   tasks, contacts, or books. Extend an existing Type instead of creating a
   similar one.
