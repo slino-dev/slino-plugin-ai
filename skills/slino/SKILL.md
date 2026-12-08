@@ -7,10 +7,10 @@ description: Organize notes, tasks, projects, and knowledge in the user's Slino 
 
 Slino is a workspace that people browse and edit while you keep it organized.
 Everything is a Page. A Type gives recurring Pages a shape, and a View is a tab
-on a views Page that shows a saved query of Pages as a table, board, list,
-gallery, calendar, or generated layout (an App View), or shows one text Page's
-writing. The tools and their descriptions hold the exact rules; this skill
-covers how to use them well.
+on a Page that shows a saved query of Pages as a table, board, list, gallery,
+calendar, or generated layout (an App View), or shows one Page's writing. The
+tools and their descriptions hold the exact rules; this skill covers how to
+use them well.
 
 ## Before you write
 
@@ -37,7 +37,7 @@ covers how to use them well.
   what Slino can do, offer to set up one thing they will keep there, from
   what you know of them: a reading list, a side project's tasks, a job search,
   meeting notes, or a team wiki. Once they pick, build it in one go: a Type
-  with a few fields, a views Page named for it, a View that suits it (a board
+  with a few fields, a Page named for it, a View that suits it (a board
   by status, a calendar by date), and two or three example Pages they can
   edit. Then link the Page and say they can open it in Slino or ask you for
   changes.
@@ -89,20 +89,23 @@ Each call is a network round trip, so use as few as the task needs.
   the person you act for. In View filters, the value `"me"` stands for
   whoever is viewing, so "Assignee is me" shows each person their own Pages.
 
-## Text Pages and Views Pages
+## Text and Views on a Page
 
-A Page holds writing or Views, never both.
+Any Page can have writing and Views. Without Views it reads as text, with its
+sub-pages listed below. Once it has Views, they show as tabs and its writing
+is one of them, an **Overview** tab Slino adds and keeps: first when the
+writing came before the Views, last when you write a body onto a Page that
+already has Views. `kind` in results says which way a Page lays out; Slino
+sets it from the Views, and it is ignored when you send it.
 
-- Use `kind: "text"` when the writing matters most, such as notes, plans,
-  runbooks, and Task checklists. Its sub-pages, if any, list below the writing.
-- Use `kind: "views"` when the sub-pages matter more than any writing, such as
-  a project's tasks or a collection people browse, sort, or track, or for
-  Pages gathered from across the workspace. Don't create one for a single
-  Page.
-- A views Page has no body. Put its overview on a text sub-page and show it
-  with a `page` View, usually as the first tab. A text Page can't show a View:
-  link to the views Page from its body, or convert it as below when the user
-  wants Views on that Page.
+- Write the notes, plans, runbooks, and checklists people read straight into
+  the body.
+- Add Views when the sub-pages matter more than the writing, such as a
+  project's tasks or a collection people browse, sort, or track, or for Pages
+  gathered from across the workspace. Don't add one for a single Page.
+- The Overview tab is a `page` View of the Page itself. Rename or reorder it
+  with `patch_views`; it can't be moved to trash, and clearing the body hides
+  it.
 
 Pick each View's layout from what people do with the Pages:
 
@@ -111,39 +114,21 @@ Pick each View's layout from what people do with the Pages:
   people by a member property such as Assignee.
 - `calendar` for Pages with a date property, and an end date for spans.
 - `gallery` for Pages best recognized by an image or file.
-- `page` for a text Page's writing beside the other tabs.
+- `page` for another Page's writing beside the other tabs, such as a brief
+  shared by several projects.
 - `generated` (an App View) only for what these can't show, such as a
   checklist with progress, a drill, or a readiness board.
 
-For a launch tracker, create the Views Page, then its **Launches** table with
-`create_views` before adding sub-pages. Filter the table by the parent Page
+For a launch tracker, create the Page with its shared decisions in the body,
+then its **Launches** table with `create_views` before adding sub-pages. The
+body becomes the first tab, **Overview**. Filter the table by the parent Page
 and the Task Type: a View filtered by the parent stops Slino from adding its
-own **Sub-pages** list, and the Type filter keeps the Overview out of the
-table. Show the Task Type's Status property so the table reads status directly
-from each Task. Then add the launches as text sub-pages with the Task Type,
-holding their checklists, and a text sub-page called **Overview** for shared
-decisions. Add an **Overview** tab with `create_views` using
-`presentation: {layout: "page", pageId: OVERVIEW_ID, properties: []}`, then
-make it the first tab by patching both tabs' positions in one `patch_views`
-call.
+own **Sub-pages** list. Show the Task Type's Status property so the table
+reads status directly from each Task. Then add the launches as sub-pages with
+the Task Type, holding their checklists.
 
-To convert a text Page into a Views Page through MCP, do what Slino's own
-conversion does:
-
-1. Copy its Markdown into a new text sub-page titled "TITLE notes" and read it
-   back to check that nothing was lost.
-2. Use `patch_pages` with the original Page's current `expectedVersion`,
-   `kind: "views"`, and `body: ""`. If you get a version conflict, check the
-   original Page for new writing and copy it into the notes before retrying.
-3. Call `list_views`. Slino adds a **Sub-pages** View to a converted Page with
-   sub-pages. If the notes are its only sub-page, move that View to trash
-   with `trash_views`.
-4. Add a **Notes** tab with a `page` layout showing the notes. If other tabs
-   remain, make Notes the first tab by patching every tab's position in one
-   `patch_views` call.
-
-Then add the Views the Page needs. Change a kept **Sub-pages** View instead of
-adding another View of the same sub-pages.
+Change a **Sub-pages** View Slino added instead of adding another View of the
+same sub-pages.
 
 ## App Views (layout `generated`)
 
@@ -279,7 +264,8 @@ minutes. Your comments and edits never notify the person you act for.
 - `TYPE_VERSION_CONFLICT`: list the Type again and resend its complete
   `propertyDefinitions`.
 - `TYPE_NAME_TAKEN`: that Type already exists; use it.
-- `PAGE_KIND_CONFLICT`: text goes on a text Page and Views on a views Page.
+- `PAGE_KIND_CONFLICT`: a Page's Overview tab can't be moved to trash, and a
+  Page has only one; clear the body to hide it instead.
 - `INVALID_BODY_EDIT` or `INVALID_CODE_EDIT`: read the current body or code
   again and copy each `oldText` exactly, with more around it if it matched
   several places.
@@ -345,10 +331,10 @@ the chat, once at the end with the final Pages. Otherwise the link is enough.
 - **Capture**: "save this" → one Page under the most fitting parent, with a
   clear title, an emoji, and the content in clean Markdown.
 - **Task tracker**: reuse or create a Task Type with Status, Priority, and Due
-  date; create a views Page with a board grouped by Status and a table sorted
+  date; create a Page with a board grouped by Status and a table sorted
   by Due date, both filtered by the Task Type and the Page as parent; add the
   tasks under it.
-- **Plan from a conversation**: a text Page with the goal and decisions, and a
+- **Plan from a conversation**: a Page with the goal and decisions, and a
   sub-page per workstream. When its action items matter more than the
   writing, build it like the launch tracker, with the goal and decisions on
   its Overview.
