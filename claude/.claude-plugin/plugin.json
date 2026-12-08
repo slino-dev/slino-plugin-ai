@@ -19,7 +19,7 @@
     "workspace",
     "productivity"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://slino.app/connect",
   "supportUrl": "https://slino.app/support",
   "privacyPolicyUrl": "https://slino.app/privacy",
