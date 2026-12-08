@@ -167,7 +167,8 @@ progress, running a drill, or reading a readiness board.
   again only to replace most of the layout.
 - To change only settings such as `properties`, send `presentation` without
   `code`; the View keeps its saved code.
-- Each code write is a layout revision; the one whose `toVersion` is the
+- Each code write is a layout revision, and a View keeps the recent ones
+  that fit in 2 MiB, up to 1,000; the one whose `toVersion` is the
   version you read before a change holds the layout from before it. When a
   change breaks the layout or the user wants an earlier one, find it with
   `list_view_revisions`, read it
@@ -293,7 +294,9 @@ Fix the cause and retry once; if it still fails, tell the user what failed.
 
 ## Undoing and removing
 
-- Every change is kept in Page history. To see or undo what changed, call
+- Page history keeps a Page's recent revisions, as many as fit in 10 MiB and
+  up to 1,000, counted apart for agents and people, plus any the user named.
+  To see or undo what changed, call
   `list_page_revisions`, read the candidates with `read_page_revision`, and
   put one back with `restore_page_revision`. Restoring adds a new revision and
   keeps everything after it. The `current` revision is the Page as it is now,
