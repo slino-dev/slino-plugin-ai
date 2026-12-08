@@ -15,8 +15,10 @@ use them well.
 ## Before you write
 
 1. Call `list_workspaces` once and reuse the result. If the user names a
-   workspace, use it. If it is unavailable, explain that and ask where to
-   work before making changes. With no named workspace, use the only available
+   workspace, use it. If it is unavailable, the user may not belong to it or
+   may have left it out of this connection, which they can change under
+   Connections in Slino's settings; say so and ask where to work before
+   making changes. With no named workspace, use the only available
    one, or search for the subject with `query_pages` and use the workspace
    with related Pages. If that still leaves a choice, prefer the workspace
    where the user is the only member (`memberCount` is 1). Ask if you still
