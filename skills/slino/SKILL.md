@@ -312,6 +312,12 @@ Fix the cause and retry once; if it still fails, tell the user what failed.
   so restoring it fails with `REVISION_IS_CURRENT`. One client's edits in
   quick succession share a revision, so an edit you just made may have no
   earlier revision of its own to restore.
+- Types have history too. To undo a Type change, such as a renamed or
+  recolored option or a removed property, call `list_type_revisions`, whose
+  `changes` say what each revision changed, read a candidate with
+  `read_type_revision`, and put it back with `restore_type_revision` using
+  the `version` it listed. Restoring never rewrites Page values, and options
+  added since that Pages or Views use stay on the Type.
 - `trash_pages` is reversible and takes sub-pages with it; restore with
   `patch_pages`. `trash_views` is reversible too: a trashed View keeps its
   filters and layout code, `list_views` with `deletionFilter: "trashed"`
