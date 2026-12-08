@@ -9,7 +9,7 @@
     "url": "https://slino.app"
   },
   "homepage": "https://slino.app",
-  "repository": "https://github.com/slino-dev/slino-plugin-ai",
+  "repository": "https://github.com/slinohq/slino-plugin-ai",
   "license": "MIT",
   "keywords": [
     "notes",
