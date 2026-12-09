@@ -44,6 +44,46 @@ use them well.
   edit. Then link the Page and say they can open it in Slino or ask you for
   changes.
 
+## Moving notes from another app
+
+When the user asks to bring content over from Notion, Mem, Obsidian, Trello,
+Todoist, Google Docs, Apple Notes, or a folder of exported files, read the
+source with its own tools or the files and write with the Slino tools. Never
+change the source.
+
+1. Count what's there: pages, databases or boards and their rows, notes, and
+   attachments. Ask what to leave out.
+2. Check room: `list_workspaces` gives each workspace's Page `count` and
+   plan `limit`, such as 100 on Free, and a call that would pass the limit
+   is refused whole. If the import doesn't fit, say how many Pages are left
+   and offer to bring part of it, merge small notes into fewer Pages, or wait
+   while the owner upgrades.
+3. Show the plan before writing, fitted to Slino rather than copied from the
+   old app. A Type is a kind of thing, such as Task or Book, never a folder,
+   board, or project: reuse a Type the workspace has when it fits, and give
+   things of one kind one Type wherever they sat. A database, board, project,
+   or folder becomes a Page holding its items as sub-pages, with a table,
+   board, or calendar View when people will browse them. Statuses, lists,
+   sections, and tags become Select or multi-select options, a board's lists
+   in order; dates stay dates; people become members only if they are in the
+   workspace. A note in several collections gets a multi-select field rather
+   than one Type per collection. Name what won't come across, such as
+   formulas, automations, recurrence, or comments.
+4. Create Types first, then parents before their sub-pages, in batches of up
+   to 100 Pages. Set relations in a second pass, once both sides exist.
+5. Give each imported Page a text `source` property, which shows as Source,
+   holding its original URL or file path. Before creating, list the Pages
+   that already have one with `query_pages` and
+   `filter: {op: "and", conditions: [{field: "property", key: "source", operator: "empty", not: true}]}`,
+   which searches every depth, and skip those sources, so running the import
+   again adds only what's missing.
+6. Upload attachments with upload links from a shell, or by public URL; keep
+   the original link when neither works and say so. Rewrite links between
+   notes to their new Pages after all of them exist.
+7. Import a small sample, link it, and wait for the user's go-ahead before
+   the rest. End with what was created, skipped, and failed, with a reason
+   for each.
+
 ## Fast, precise calls
 
 Each call is a network round trip, so use as few as the task needs.
