@@ -58,6 +58,13 @@ Each call is a network round trip, so use as few as the task needs.
   month, filter with a `changed` condition and the user's `timeZone`, which
   also sets `today` when you omit it, instead of reading history or using
   `updatedAt`.
+- To act on changes across a workspace, such as picking up Tasks whose Status
+  moved to review, call `list_changes` with `propertyKeys` or `typeIds`, keep
+  its `cursor`, and pass it on the next run to read only newer changes. Each
+  event carries the property values before and after and its `actor`; skip
+  events from your own connection so you don't react to your own edits. It
+  keeps 30 days; on `CURSOR_EXPIRED`, query Pages by `updatedAt` and start
+  again without a cursor.
 - Read bodies only when the task needs the text. Summaries and lists can use
   `bodyPreview`; `read_pages` takes up to five Pages per call.
 - Make independent reads at the same time when your client allows it.
@@ -347,5 +354,7 @@ the chat, once at the end with the final Pages. Otherwise the link is enough.
   changed, what is overdue, and what is next, linking each Page.
 - **What changed**: "what did the AI change in my plan?" → list the Page's
   revisions, summarize who changed what and when, and offer to restore one.
+  For a whole workspace, such as "what did my agents do today?", read
+  `list_changes` with `since` and group the events by actor.
 - **Tidy up**: find untyped or misplaced Pages, propose the moves and Types,
   and apply them once the user agrees.
