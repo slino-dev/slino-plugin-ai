@@ -214,14 +214,12 @@ progress, running a drill, or reading a readiness board.
   again only to replace most of the layout.
 - To change only settings such as `properties`, send `presentation` without
   `code`; the View keeps its saved code.
-- Each code write is a layout revision, and a View keeps the recent ones
-  that fit in 2 MiB, up to 1,000; the one whose `toVersion` is the
-  version you read before a change holds the layout from before it. When a
-  change breaks the layout or the user wants an earlier one, find it with
-  `list_view_revisions`, read it
-  with `read_view_revision`, which returns long code in parts like
-  `list_views`, and put it back with `restore_view_revision` instead of
-  rewriting it.
+- Each code write is its own View revision, and a View keeps the recent ones
+  that fit in 2 MiB, up to 1,000. When a change breaks the layout or the
+  user wants an earlier one, find it with `list_page_revisions` and the
+  View's `viewId`, read it with `read_view_revision`, which returns long
+  code in parts like `list_views`, and put it back with
+  `restore_view_revision` instead of rewriting it.
 
 ## Files
 
@@ -344,12 +342,23 @@ Fix the cause and retry once; if it still fails, tell the user what failed.
 - Page history keeps a Page's recent revisions, as many as fit in 10 MiB and
   up to 1,000, counted apart for agents and people, plus any the user named.
   To see or undo what changed, call
-  `list_page_revisions`, read the candidates with `read_page_revision`, and
-  put one back with `restore_page_revision`. Restoring adds a new revision and
-  keeps everything after it. The `current` revision is the Page as it is now,
-  so restoring it fails with `REVISION_IS_CURRENT`. One client's edits in
+  `list_page_revisions`, read the Page's candidates, those without a
+  `viewId`, with `read_page_revision`, and put one back with
+  `restore_page_revision`. Restoring adds a new revision and keeps everything
+  after it. A `current` revision is its Page or View as it is now, so
+  restoring it fails with `REVISION_IS_CURRENT`. One client's edits in
   quick succession share a revision, so an edit you just made may have no
   earlier revision of its own to restore.
+- `list_page_revisions` also lists the Page's View revisions, each with its
+  `viewId` and the View's current `version`; pass `viewId` to list one
+  View's. To undo a View change, such as rewritten filters or a switched
+  layout, read it with `read_view_revision` and restore its
+  `previousRevisionId` with `restore_view_revision` using `scope: "view"`,
+  which puts back its name, icon, filters, sort, and presentation and
+  changes nothing else. A null `previousRevisionId` means the version before
+  it wasn't kept. `scope: "layout"` restores only layout code, and is the
+  only scope for versions whose `view` is null. Restoring a Page revision
+  never changes its Views.
 - Types have history too. To undo a Type change, such as a renamed or
   recolored option or a removed property, call `list_type_revisions`, whose
   `changes` say what each revision changed, read a candidate with
