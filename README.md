@@ -1,8 +1,9 @@
 # Slino plugin for AI apps
 
-Connect [Slino](https://slino.app) to ChatGPT, Codex, Claude, Cursor, and Grok
-Bot. Your AI can then read, create, and organize the Pages, Types, and Views in
-your Slino workspace, while you browse and edit the same Pages in the app.
+Connect [Slino](https://slino.app) to ChatGPT, Codex, Claude, Grok Build
+(formerly Cursor), Grok Bot, and Rakazo. Your AI can then read, create, and
+organize the Pages, Types, and Views in your Slino workspace, while you browse
+and edit the same Pages in the app.
 
 The plugin contains:
 
@@ -15,12 +16,19 @@ The plugin contains:
 - **ChatGPT and Codex:** install
   [Slino from the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b06a76318cc8191b0e35269d4e4300e)
   they share, then sign in to Slino and approve access.
-- **Claude, Cursor, Grok, and other apps:** the Claude and Cursor listings are
-  in review, so add `https://slino.app/mcp` as a custom MCP server for now.
-  [slino.app/connect](https://slino.app/connect) has the steps for each app.
+- **Rakazo:** install
+  [Slino from Rakazo's integrations directory](https://rakazo.com/integrations/slino/),
+  or add this repository from **Integrations → Add custom → From GitHub** on a
+  self-hosted server, then sign in to Slino and approve access.
+  [slino.app/connect/rakazo](https://slino.app/connect/rakazo) has the full
+  steps.
+- **Claude, Grok Build (formerly Cursor), Grok, and other apps:** the Claude
+  and Grok Build listings are in review, so add `https://slino.app/mcp` as a
+  custom MCP server for now. [slino.app/connect](https://slino.app/connect) has
+  the steps for each app.
 
 You need a free Slino account. You can revoke a connection at any time from
-**Connections** in Slino's workspace menu.
+**Connections** in Slino's account menu.
 
 ## What it can do
 
@@ -50,8 +58,8 @@ See [slino.app/support](https://slino.app/support) or email
 
 | Path | Used by |
 | --- | --- |
-| `plugin.json`, `mcp.json` | Agent Plugins format: OpenAI (ChatGPT and Codex) |
-| `.cursor-plugin/plugin.json` | Cursor and Grok Bot |
+| `plugin.json`, `mcp.json` | Agent Plugins format: OpenAI (ChatGPT and Codex) and Rakazo |
+| `.cursor-plugin/plugin.json` | Grok Build (formerly Cursor) and Grok Bot |
 | `claude/` | Claude, submitted as this folder |
 | `skills/slino/SKILL.md` | All of them |
 | `assets/` | Logos and icons |
