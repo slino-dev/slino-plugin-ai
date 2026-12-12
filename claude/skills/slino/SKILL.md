@@ -77,9 +77,9 @@ change the source.
    `filter: {op: "and", conditions: [{field: "property", key: "source", operator: "empty", not: true}]}`,
    which searches every depth, and skip those sources, so running the import
    again adds only what's missing.
-6. Upload attachments with upload links from a shell, or by public URL; keep
-   the original link when neither works and say so. Rewrite links between
-   notes to their new Pages after all of them exist.
+6. Import attachments with `upload_files` using an upload link or a public
+   URL. If neither works, keep the original link and say so. Rewrite links
+   between notes to their new Pages after all of them exist.
 7. Import a small sample, link it, and wait for the user's go-ahead before
    the rest. End with what was created, skipped, and failed, with a reason
    for each.
@@ -181,13 +181,11 @@ same sub-pages.
 
 ## App Views (layout `generated`)
 
-People call generated Views App Views. Use that name with them, and
-`generated` in `presentation.layout`.
-
-A generated View is a layout you write as HTML, following the contract in
-the description of `presentation.code`. Use it when people act on Pages in a
-way built-in layouts can't show, such as ticking off a checklist with
-progress, running a drill, or reading a readiness board.
+Call these Views App Views when talking to people. In `presentation`, set
+`layout` to `generated` and write HTML in `code` following that field's
+description. Use an App View when people act on Pages in a way built-in
+layouts can't show, such as ticking off a checklist with progress, running
+a drill, or reading a readiness board.
 
 - Build from the contract's kit: its elements, such as `<slino-check>` and
   `<slino-select>`, show and save one property each and handle pending,
@@ -223,28 +221,23 @@ progress, running a drill, or reading a readiness board.
 
 ## Files
 
-Upload with `upload_files`, then reference the file from a Page body as
-`![alt](/files/FILE_ID)` for images or `[name](/files/FILE_ID)` otherwise, or
-from a file property. Pages show only uploaded images; an image from another
-site shows as a link, so upload it from its URL first. Pick the path that
-keeps the bytes out of your context:
+Upload with `upload_files`. In a Page body, use `/files/FILE_ID` as the
+Markdown target for images and other file links. Use the returned `markdown`
+when available. In a file property, store the ID. Pages show only uploaded
+images; an image from another site shows as a link, so upload it from its
+URL first. Pick the path that keeps the bytes out of your context:
 
 - **The user attached it in ChatGPT**: pass it in `attachedFiles`.
-- **You can run shell commands** and reach the file: ask for a link with
-  `{uploadLink: true}` and send the file with `curl -F file=@PATH UPLOAD_URL`.
-  The command prints the file and its ready-to-insert Markdown.
-- **Only the user has the file**: ask for a link and give the user its
-  `uploadPageUrl`, which works without signing in. Wait until they say it's
-  sent.
 - **A small file you wrote yourself**, under about 100 KB: send it as base64
   `data`. **A public web file**: send its `url`.
+- **Other files**: request a link with `{uploadLink: true}`. If you can
+  access the file, send it to `uploadUrl` as the multipart field `file`.
+  If only the user has it or your network blocks the upload (network
+  unreachable, HTTP 000, or a proxy 403), give the user `uploadPageUrl`,
+  which works without signing in. Wait until they say it's sent.
 
 A link takes one file within 30 minutes and reserves its file ID. Before you
 put that ID in a Page, confirm the file arrived with `read_files`.
-
-If `curl` fails with "network unreachable", HTTP 000, or a 403 from a proxy,
-your sandbox blocks the domain in `uploadUrl`: give the user the
-`uploadPageUrl`.
 
 To show the user a file, use its `signedUrl` in your reply, never in a Page.
 
