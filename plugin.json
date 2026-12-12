@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "slino",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "The workspace for people and AI agents.",
   "author": {
     "name": "Slino",
@@ -105,7 +105,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Bring your notes over from Notion, Obsidian, Trello, and other apps. Give a Page both writing and Views, with the writing in its own Overview tab. Move Views and Page Types to the trash and restore them, and undo changes to a Type from its history. Follow what changes in a workspace, such as tasks moving to review. Underline and highlight text. App Views use Slino's own controls, so they match the app and handle refused saves. Connect ChatGPT read-only or to only some of your workspaces."
+        "release_notes": "Ask ChatGPT to find and restore an earlier version of a View from Page history without changing the Page's text. The Slino skill also gives clearer guidance for uploading files and importing attachments."
       }
     }
   }

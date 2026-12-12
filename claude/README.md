@@ -8,12 +8,12 @@ the Slino app, with full version history and a reversible trash.
 
 The plugin contains:
 
-- The Slino MCP server, hosted at `https://slino.app/mcp`. You sign in with
-  your Slino account and approve read or read-write access.
+- A connection to Slino's hosted MCP server.
 - The `slino` skill, which teaches Claude how to keep a workspace organized.
 
 The plugin runs no code on your machine. Claude sends tool requests only to
-`https://slino.app/mcp`, with your sign-in.
+`https://slino.app/mcp`. File uploads go to Slino, either through the server
+or through a single-use upload link.
 
 ## What it can do
 
@@ -23,14 +23,12 @@ The plugin runs no code on your machine. Claude sends tool requests only to
 - Move Pages to the trash. This is reversible; only you can delete permanently,
   in the Slino app.
 
-Claude acts with your permissions and only in workspaces you belong to.
+## Account and permissions
 
-## Setup
-
-You need a free Slino account. Add the plugin, then sign in to Slino when
-Claude asks. [slino.app/connect](https://slino.app/connect) has the steps. You
-can revoke the connection at any time from **Connections** in Slino's
-workspace menu.
+A free Slino account is enough. You choose which workspaces Claude can
+access and whether it can only read or also make changes. Claude acts with
+your permissions. You can revoke access at any time under **Connections**
+in Slino's account menu.
 
 ## Privacy
 
