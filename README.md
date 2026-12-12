@@ -16,16 +16,17 @@ The plugin contains:
 - **ChatGPT and Codex:** install
   [Slino from the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b06a76318cc8191b0e35269d4e4300e)
   they share, then sign in to Slino and approve access.
+- **Claude:** add [Slino from the Claude plugin directory](https://claude.ai/customize/plugins/id/2840383b-de21-48b2-bfa3-3b9a8c6733f4%40anthropic-plugin-directory?via=directory),
+  then sign in to Slino and approve access.
 - **Rakazo:** install
   [Slino from Rakazo's integrations directory](https://rakazo.com/integrations/slino/),
   or add this repository from **Integrations → Add custom → From GitHub** on a
   self-hosted server, then sign in to Slino and approve access.
   [slino.app/connect/rakazo](https://slino.app/connect/rakazo) has the full
   steps.
-- **Claude, Grok Build (formerly Cursor), Grok, and other apps:** the Claude
-  and Grok Build listings are in review, so add `https://slino.app/mcp` as a
-  custom MCP server for now. [slino.app/connect](https://slino.app/connect) has
-  the steps for each app.
+- **Grok Build (formerly Cursor), Grok, and other apps:** add
+  `https://slino.app/mcp` as a custom MCP server.
+  [slino.app/connect](https://slino.app/connect) has the steps for each app.
 
 You need a free Slino account. You can revoke a connection at any time from
 **Connections** in Slino's account menu.

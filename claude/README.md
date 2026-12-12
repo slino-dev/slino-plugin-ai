@@ -1,10 +1,17 @@
 # Slino for Claude
 
-[Slino](https://slino.app) is a workspace for notes, tasks, projects, and
-knowledge that you and Claude keep together. Ask Claude to save a conversation
-as a Page, turn a plan into tasks, set up a tracker with a board and a table,
-or find and update what you wrote before. You browse and edit the same Pages in
-the Slino app, with full version history and a reversible trash.
+Ask Claude to save the decisions from a chat in [Slino](https://slino.app)
+and turn the next steps into tasks. Track them on a board by status or see
+due dates on a calendar. You and Claude edit the same Pages, so you can
+pick up where you left off in a later chat.
+
+## Try asking Claude
+
+- “Save our launch plan in Slino and put the tasks on a board grouped by status.”
+- “Which launch tasks in Slino are overdue, and who owns them?”
+- “Turn my Spanish vocabulary list in Slino into a flashcard quiz.”
+
+## How it works
 
 The plugin contains:
 

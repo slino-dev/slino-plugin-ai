@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "slino",
-  "version": "1.2.1",
-  "description": "The workspace for people and AI agents.",
+  "version": "1.2.2",
+  "description": "Turn chats into notes and tasks. Track projects on boards and calendars, or build interactive apps in Slino.",
   "author": {
     "name": "Slino",
     "email": "support@slino.app",
@@ -23,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Slino",
-        "shortDescription": "Workspace for people and AI",
-        "longDescription": "Slino is the workspace for people and AI agents. Write and track anything in pages, boards, and small apps, and ChatGPT can build and edit them with you.\n\nAsk ChatGPT to save a conversation as a Page, turn a plan into tasks, or set up a tracker with a board, a table, or a calendar. Ask for an App View and it writes a small app on your Pages, such as a flashcard drill or a standup board, that you open in Slino. ChatGPT can also find and update what you wrote before.\n\nYou edit the same Pages yourself in the Slino app, and other AI apps and agents you connect work on them too. Page changes show who made them and can be restored from Page history, and trashed Pages can be recovered.\n\nSlino reads and changes only the workspaces your connected account belongs to, with that account's permissions. It never deletes permanently. A Slino account is required.",
+        "shortDescription": "Save chats as notes and tasks",
+        "longDescription": "Ask ChatGPT to save the decisions from a conversation in Slino and turn the next steps into tasks. Track those tasks on a board by status or see their due dates on a calendar. Later, ask what's overdue or mark a task done without leaving the chat.\n\nChatGPT can also build an App View, a small interactive app that uses your Slino Pages. For example, turn a vocabulary list into a flashcard quiz you can open in Slino.\n\nYou and ChatGPT edit the same Pages. Page history shows who changed what and lets you restore earlier versions. You can also recover Pages from the trash.\n\nYou need a Slino account. You choose which workspaces ChatGPT can access and whether it can make changes. ChatGPT can't permanently delete Pages.",
         "developerName": "Slino",
         "category": "Productivity",
         "capabilities": [
@@ -105,7 +105,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Ask ChatGPT to find and restore an earlier version of a View from Page history without changing the Page's text. The Slino skill also gives clearer guidance for uploading files and importing attachments."
+        "release_notes": "The listing now shows how to turn a conversation into a project board or a vocabulary list into a flashcard quiz. This update changes the descriptions only."
       }
     }
   }
