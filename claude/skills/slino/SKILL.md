@@ -1,6 +1,6 @@
 ---
 name: slino
-description: Organize notes, tasks, projects, and knowledge in the user's Slino workspace through the Slino MCP tools. Use when the user asks to save, find, plan, track, or tidy something in Slino, or to turn a conversation, document, or list into Slino Pages, Types, and Views.
+description: Saves conversations as notes in Slino, turns plans into tasks, builds project trackers, and finds past decisions. Use when the user asks to save, find, update, plan, track, or organize something in Slino, or to turn a conversation, document, or list into Slino Pages, Types, or Views.
 ---
 
 # Working in Slino
